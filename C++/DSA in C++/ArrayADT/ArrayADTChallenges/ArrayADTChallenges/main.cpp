@@ -98,11 +98,10 @@ void pair_whose_sum_is_k(Array &arr1 , int max_element , int target_sum){
     delete [] temp;
     
 }
-void pair_whose_sum_is_k(const Array &arr1, int k) {
+void pair_whose_sum_is_k_sorted(const Array &arr1, int k) { // This finds ALL the pairs in the array whose sum is K
     int i = 0;
     int j = arr1.length - 1;
 
-    // Run until the two pointers meet
     while (i < j) {
         int current_sum = arr1.A[i] + arr1.A[j];
 
@@ -112,14 +111,28 @@ void pair_whose_sum_is_k(const Array &arr1, int k) {
             j--;
         }
         else if (current_sum < k) {
-            // Sum is too small -> advance left pointer to increase sum
+            
             i++;
         }
         else {
-            // Sum is too large -> retreat right pointer to decrease sum
+        
             j--;
         }
     }
+}
+void find_max_and_min_single_scan(const Array &arr1){
+    int max = *(arr1.A + 0);
+    int min=  *(arr1.A + 0);
+    for(int i = 0 ; i < arr1.length ; i++){
+        if(*(arr1.A + i) > max){
+            max = *(arr1.A + i);
+        }
+        if(*(arr1.A + i) < min){
+            min = *(arr1.A + i);
+        }
+    }
+    cout << max <<  " " <<  min << endl;
+    
 }
 void display(const Array &arr1){
     for(int i = 0; i < arr1.length ; i++){
@@ -128,13 +141,16 @@ void display(const Array &arr1){
 }
 int main(int argc, const char * argv[]) {
     Array arr1;
-    arr1.A = new int[10];
-    arr1.length = 10;
+    arr1.A = new int[6];
+    arr1.length = 6;
     int current_element{};
     for(int i = 0;i < arr1.length ; i++){
         cin >> current_element;
         *(arr1.A + i) = current_element;
     }
     cout << "RESULT" << endl;
-    pair_whose_sum_is_k(arr1 , 10);
+    find_max_and_min_single_scan(arr1);
+    
+    
+    
 }

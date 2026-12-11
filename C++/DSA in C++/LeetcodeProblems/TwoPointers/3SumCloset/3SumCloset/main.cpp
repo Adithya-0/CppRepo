@@ -9,36 +9,40 @@
 #include <vector>
 using namespace std;
 int main(int argc, const char * argv[]) {
-    vector<int> nums{-1,2,1,-4};
+    vector<int> nums{-84,92,26,19,-7,9,42,-51,8,30,-100,-13,-38};
     sort(nums.begin() , nums.end());
-    int target = 1;
-    int i = 0;
-    int j = nums.size() - 1;
-    int current_sum{};
-    int prev_i{};
-    int prev_j{};
-    while(i<j){
-        current_sum  = nums[i] + nums[j];
-        prev_i = i;
-        prev_j = j;
-        
-        if(current_sum < target){
-            i++;
-        } else if(current_sum > target){
-            j--;
-        }
-        if(prev_i == i and prev_j ==j){
-            break;
-        }
-        
-    }
-    int num_to_add{};
-    for(int l = 0 ; l < nums.size() ; l++){
-        num_to_add = nums[l];
-        if(abs(target - (current_sum + num_to_add)) < abs(target - current_sum)){
-            current_sum = current_sum+num_to_add;
-        }
-    }
-    cout << current_sum << endl;
+    int target = 78;
+    int l{};
+    int m = nums.size() - 1;
+    int current_closest = nums[0] + nums[1] + nums[nums.size() - 1];
+    int best_closest = nums[0] + nums[1] + nums[nums.size() - 1] ;
+    int sum{};
+    for(int i = 0 ; i < nums.size() ; i++){
+       l = i + 1;
+       m = nums.size() - 1;
+       while(l < m){
+           sum  = nums[i] + nums[l] + nums[m];
+           if(sum < target){
+               l++;
+               if(abs(target - sum) < abs(current_closest - target)){
+                   current_closest = sum;
+               }
+           } else if (sum > target){
+               m--;
+               if(abs(target - sum) < abs(current_closest - target)){
+                   current_closest = sum;
+               }
+           } else if (sum == target){
+               current_closest = sum;
+               break;
+           }
+       }
+       if(abs(current_closest - target) < abs(best_closest - target) ){
+           best_closest = current_closest;
+       }
+       
+   }
+    cout << best_closest << endl;
+   
 }
 
